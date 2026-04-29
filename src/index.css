@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&family=Instrument+Sans:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;600&family=Lora:ital,wght@1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui;
+  --font-accent: "Work Sans", ui-sans-serif, system-ui;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+
+  --color-sand: #ebe7e4;
+  --color-rust: #a34b04;
+  --color-sage: #4c7666;
+  --color-charcoal: #141922;
+  --color-ink: #050e1d;
+  
+  --color-ghost: rgba(76, 118, 102, 0.07);
+  --color-line: rgba(163, 75, 4, 0.15);
+}
+
+@layer base {
+  body {
+    @apply bg-sand text-ink antialiased;
+    overflow: hidden;
+  }
+}
+
+.slide-transition-enter {
+  opacity: 0;
+  transform: translateX(40px);
+}
+.slide-transition-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 500ms ease-out;
+}
+.slide-transition-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+.slide-transition-exit-active {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 500ms ease-in;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
